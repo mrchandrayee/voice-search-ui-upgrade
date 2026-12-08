@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive Basic and Premium voice search UI built with HTML, CSS and JavaScript.">
+<title>Voice Search UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>VOICE SEARCH UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+  <section class="demo">
+    <h2>Basic Voice Search</h2>
+    <form class="search basic" id="basic-form">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input id="basic-input" type="search" placeholder="Search Anything..." autocomplete="off" aria-label="Basic voice search">
+      <button class="mic" type="button" data-voice="basic" aria-label="Start basic voice search" aria-pressed="false"><span class="mic-icon"></span></button>
+    </form>
+    <p class="status" id="basic-status" aria-live="polite"></p>
+  </section>
+
+  <section class="demo premium-demo">
+    <h2>Premium Voice Search</h2>
+    <form class="search premium" id="premium-form">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input id="premium-input" type="search" placeholder="Search Anything..." autocomplete="off" aria-label="Premium voice search">
+      <div class="wave" id="premium-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="mic" type="button" data-voice="premium" aria-label="Start premium voice search" aria-pressed="false"><span class="mic-icon"></span></button>
+    </form>
+    <p class="status" id="premium-status" aria-live="polite"></p>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript examples">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header><pre><code>&lt;form class="search"&gt;
+  &lt;span class="search-icon"&gt;&lt;/span&gt;
+  &lt;input
+    type="search"
+    placeholder="Search Anything..."
+  /&gt;
+  &lt;button class="mic"&gt;
+    &lt;span class="mic-icon"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/form&gt;</code></pre></article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header><pre><code>.search {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dfe3eb;
+  border-radius: 40px;
+  padding: 5px 7px 5px 12px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+}
+.mic {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0aa9b8;
+}</code></pre></article>
+    <article class="code-panel wide"><header><span class="dots"><i></i><i></i><i></i></span><b>JavaScript</b></header><pre><code>const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.interimResults = true;
+
+  recognition.onresult = event =&gt; {
+    const transcript = Array.from(event.results)
+      .map(result =&gt; result[0].transcript)
+      .join("");
+    searchInput.value = transcript;
+  };
+
+  recognition.start();
+}</code></pre></article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION ✦</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
